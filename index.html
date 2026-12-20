@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpring</title>
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #333;
+            padding: 1rem;
+           
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .hero {
+            background-color: #f0f0f0;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        .course-card {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .course-card li {
+            margin: 1rem;
+        }
+
+        .benefits-list {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+
+        .course-card-details {
+            border: 1px solid #ccc;
+            padding: 1rem;
+            margin: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+        }
+
+      
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        label, input, select {
+            margin: 0.5rem 0;
+        }
+
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            position: relative;
+            left: 50%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="">SkillSpring brand</a>
+            <a href="">Home</a>
+            <a href="">Explore Courses</a>
+            <a href="">About</a>
+            <a href="">Sign In</a>
+            <a href="">Join Us</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <article>
+
+                <h1>Build Skills, Shape your future</h1>
+                <p>Your learning Start here</p>
+                <button class="btn" >Explore courses</button>
+
+            </article>
+
+        </section>
+
+        <!-- Popular Courses -->
+
+        <section>
+
+            <article>
+
+                <h2>Courses</h2>
+
+                <div class="course-card">
+                    <ul>
+
+                       <li>Web Development</li>
+                       <li>Graphic Design</li>
+                       <li>Data Analytics</li>
+                    </ul>
+
+                </div>
+
+            </article>
+        </section>
+
+
+        <!-- Course Card details -->
+
+       <section>
+           
+        <article>
+
+            <input type="search" placeholder="Search for courses" id="course-search">
+
+            <div class="course-card-details">
+                <h3 id="web-development">Web Development</h3>
+                <p>You will how to create professional and responsive websites.</p>
+
+                <span>
+                    <P>Category: Software Engineering</P>
+                    <p>Duration: 2 months</p>
+                </span>
+                <button class="btn" onclick="displayCourseDetails('web-development')">Save this course</button>
+            </div>
+
+            <div class="course-card-details">
+                <h3 id="graphic-design">Graphic Design</h3>
+                <p>Learn to create 3D animation and more.</p>
+
+                <span>
+                    <P>Category: Design technology</P>
+                    <P>Duration: 1 month</P>
+                </span>
+                <button class="btn" onclick="displayCourseDetails('graphic-design')">Save this course</button>
+            </div>
+
+            <div class="course-card-details">
+                <h3 id="data-analytics">Data Analytics</h3>
+                <p>Learn to group data and solve business problems</p>
+
+                <span>
+                    <p>Category: Data Analytics</p>
+                    <p>Duration: 3 months</p>
+                </span>
+                <button class="btn" onclick="displayCourseDetails('data-analytics')">Save this course</button>
+            </div>
+
+
+        </article>
+
+       </section>
+
+
+       <!-- About/benefits section -->
+
+       <section>
+
+
+        <article> 
+            
+            <div class="about-content">
+                <p>SkillSpring is design to help to equiped the individual with morden tech skills, which are in higher demand.</p>
+                <h4>Benefits of using SkillSpring.</h4>
+
+                <ol class="benefits-list">
+                   <li>Free to use</li>
+                   <li> You get detailed courses to study</li>
+                   <li> You can save your favorite courses</li>
+                   
+                </ol>
+            </div>
+
+        </article>
+
+
+       </section>
+
+       <!-- Joint/interest -->
+
+        <section>
+
+            <h2 class="section-title">Join us</h2>
+            
+            <form action="">
+                <label for="name">Full Name:</label>
+                 <input type="text" id="name">
+                 
+                 <label for="email">Email</label>
+                 <input type="text" id="email">
+                 
+                 <label for="courseInterest">Select your desired course:</label>
+                 <select name="courseInterest" id="courseInterest">
+                    <option value="">select</option>
+                    <option value="">Web Devolopment</option>
+                    <option value="">Graphic Design</option>
+                    <option value="">Data Analytics</option>
+                 </select>
+            </form>
+            <button class="submit-btn">submit</button>
+        </section>
+
+       <!-- footer -->
+       <footer>
+        
+        <p>Copyright &copy; 2026 SkillSpring</p>
+       </footer>
+       <script>
+            // Add any JavaScript functionality here if needed
+          const submitButton = document.querySelector('.submit-btn');
+          submitButton.addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const courseInterest = document.getElementById('courseInterest').value;
+
+            if (name && email && courseInterest) {
+                alert(`Thank you for joining us, ${name}! We will contact you at ${email} regarding the ${courseInterest} course.`);
+            } else {
+                alert('Please fill in all fields before submitting.');
+            }
+          });
+
+          const courseSearchInput = document.getElementById('course-search');
+            courseSearchInput.addEventListener('input'), function() {
+                const searcchTerm =arguments.callee.apply(this, arguments);
+                const courseCards = document.querySelectorAll('.course-card-details');
+                courseCards.forEach(card => {
+                    const courseTitle = card.querySelector('h3').textContent.toLowerCase();
+                    if (courseTitle.includes(searcchTerm.toLowerCase())) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+            }
+
+            const webDevCard = document.getElementById('web-development');
+            const graphicDesignCard = document.getElementById('graphic-design');
+            const dataAnalyticsCard = document.getElementById('data-analytics');
+            const courses =[
+                { id: 'web-development', name: 'Web Development', description: 'Learn to build websites and web applications', title: 'Web Development', category: 'Software Engineering', duration: '2 months' },
+                { id: 'graphic-design', name: 'Graphic Design', description: 'Learn to create visual designs and graphics', title: 'Graphic Design', category: 'Graphic Design', duration: '1 month' },
+                { id: 'data-analytics', name: 'Data Analytics', description: 'Learn to analyze and interpret data', title: 'Data Analytics', category: 'Data Analytics', duration: '3 months' }
+            ];
+
+           
+            function displayCourseDetails(courseId) {
+                const course = courses.find(c => c.id === courseId);
+                if (course) {
+                    alert(`Course: ${course.name}\nDescription: ${course.description}\nCategory: ${course.category}\nDuration: ${course.duration}`);
+                }
+            }
+
+       </script>
+    </main>
+</body>
+</html>
