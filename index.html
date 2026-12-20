@@ -48,10 +48,17 @@
             padding-left: 1.5rem;
         }
 
+        couse-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .course-card-details {
             border: 1px solid #ccc;
             padding: 1rem;
             margin: 1rem;
+           
         }
 
         .section-title {
@@ -147,7 +154,7 @@
 
        <section>
            
-        <article>
+        <article class="course-details">
 
             <input type="search" placeholder="Search for courses" id="course-search">
 
@@ -159,7 +166,7 @@
                     <P>Category: Software Engineering</P>
                     <p>Duration: 2 months</p>
                 </span>
-                <button class="btn" onclick="displayCourseDetails('web-development')">Save this course</button>
+                <button class="btn" onclick="saveCourse('web-development')">Save this course</button>
             </div>
 
             <div class="course-card-details">
@@ -170,7 +177,7 @@
                     <P>Category: Design technology</P>
                     <P>Duration: 1 month</P>
                 </span>
-                <button class="btn" onclick="displayCourseDetails('graphic-design')">Save this course</button>
+                <button class="btn" onclick="saveCourse('graphic-design')">Save this course</button>
             </div>
 
             <div class="course-card-details">
@@ -181,8 +188,9 @@
                     <p>Category: Data Analytics</p>
                     <p>Duration: 3 months</p>
                 </span>
-                <button class="btn" onclick="displayCourseDetails('data-analytics')">Save this course</button>
+                <button class="btn" onclick="saveCourse('data-analytics')">Save this course</button>
             </div>
+             
 
 
         </article>
@@ -283,12 +291,19 @@
             ];
 
            
-            function displayCourseDetails(courseId) {
-                const course = courses.find(c => c.id === courseId);
+            function saveCourse(courseId) {
+                const course = courses.find(c => c.id ===arguments.callee.apply(this, arguments))
                 if (course) {
-                    alert(`Course: ${course.name}\nDescription: ${course.description}\nCategory: ${course.category}\nDuration: ${course.duration}`);
+                    alert(`You have saved the course: ${course.name}`);
+                } else {
+                    alert('Course not found.');
                 }
-            }
+            };
+
+            saveCourse.addEventListener('click', function() {
+                const courseId = this.getAttribute('data-course-id');
+                saveCourse(courseId);
+            });
 
        </script>
     </main>
